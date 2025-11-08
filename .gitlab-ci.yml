@@ -58,5 +58,5 @@ build-iso:
   when: manual
   artifacts:
     paths:
-      - *.iso
+      - weird-os.iso
     expire_in: 1 week
