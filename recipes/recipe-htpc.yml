@@ -46,9 +46,9 @@ modules:
 
   - type: gnome-extensions
     install:
-      - arcmenu
-      - blur-my-shell
-      - dash-to-panel
-      - tiling-shell
+      - ArcMenu
+      - Blur my Shell
+      - Dash to Panel
+      - Tiling Shell
       
   - type: signing # this sets up the proper policy & signing files for signed images to work fully
