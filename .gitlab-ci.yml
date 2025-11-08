@@ -22,7 +22,7 @@ build-image:
     matrix:
       - RECIPE:
           # Add your recipe files here
-          - recipe.yml
+          - recipe-htpc.yml
   variables:
     # Setup a secure connection with docker-in-docker service
     # https://docs.gitlab.com/ee/ci/docker/using_docker_build.html
