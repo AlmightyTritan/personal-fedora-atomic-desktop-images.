@@ -24,7 +24,7 @@ modules:
 
   - type: dnf
     repos:
-      nonfree: negativo
+      nonfree: rpmfusion
     install:
       packages:
         - steam
