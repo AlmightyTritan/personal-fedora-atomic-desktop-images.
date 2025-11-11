@@ -1,19 +1,14 @@
----
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: fedora-silverblue-htpc
 description: A personal variant of Fedora Silverblue built for my HTPC
-
-# the base image to build on top of (FROM) and the version tag to use
-base-image: quay.io/fedora/fedora-silverblue
-image-version: 43 # latest is also supported if you want new updates ASAP
-
-# module configuration, executed in order
-# you can include multiple instances of the same module
+base-image: registry.gitlab.com/almightytritan/personal-fedora-atomic-desktop-images/fedora-silverblue-nvidia-open
+image-version: 43 
 modules:
   - type: files
     files:
       - source: htpc/system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+        destination: /
+
   - type: dnf
     repos:
       files:
@@ -29,14 +24,12 @@ modules:
         - steam
         - steam-devices
         - gamescope
-        # - monado-constellation
-        # - Sunshine
+        - monado-constellation
+        - Sunshine
     remove:
       packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
         - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+        - firefox-langpacks
 
   - type: default-flatpaks
     configurations:
@@ -55,17 +48,5 @@ modules:
       - Blur my Shell
       - Dash to Panel
       - Tiling Shell
-  
-  - type: akmods
-    base: main
-    install: [] 
-    nvidia-driver: nvidia-open
-
-  - type: kargs
-    kargs:
-      - rd.driver.blacklist=nouveau,nova-core 
-      - modprobe.blacklist=nouveau,nova-core 
-      - nvidia-drm.modeset=1 
-      - initcall_blacklist=simpledrm_platform_driver_init
       
-  - type: signing # this sets up the proper policy & signing files for signed images to work fully
+  - type: signing

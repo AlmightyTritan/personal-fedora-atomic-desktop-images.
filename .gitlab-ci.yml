@@ -11,21 +11,14 @@ workflow:
 stages:
   - build
 
-build-image:
+.build-image: &build-image
   stage: build
   image:
     name: ghcr.io/blue-build/cli
     entrypoint: [""]
   services:
     - docker:dind
-  parallel:
-    matrix:
-      - RECIPE:
-          # Add your recipe files here
-          - recipe-htpc.yml
   variables:
-    # Setup a secure connection with docker-in-docker service
-    # https://docs.gitlab.com/ee/ci/docker/using_docker_build.html
     DOCKER_HOST: tcp://docker:2376
     DOCKER_TLS_CERTDIR: /certs
     DOCKER_TLS_VERIFY: 1
@@ -40,3 +33,20 @@ build-image:
   script:
     - sleep 5 # Wait a bit for the docker-in-docker service to start
     - bluebuild build -vv --platform linux/amd64/v2 --push ./recipes/$RECIPE
+
+build-base-image:
+  <<: *build-image
+  parallel:
+    matrix:
+      - RECIPE:
+        - base/fedora-silverblue-nvidia-open.yml
+
+build-image:
+  build-base-image:
+  <<: *build-image
+  parallel:
+    matrix:
+      - RECIPE:
+        - recipe-htpc.yml
+  needs:
+    - build-base-image
