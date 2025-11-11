@@ -34,7 +34,7 @@ modules:
       copr:
         - atim/heroic-games-launcher
         - joviatrix/monado-git
-        - lizardbyte/stable
+        - lizardbyte/beta
       nonfree: rpmfusion
     install:
       packages:
