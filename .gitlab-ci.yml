@@ -30,10 +30,11 @@ build-image:
     DOCKER_TLS_CERTDIR: /certs
     DOCKER_TLS_VERIFY: 1
     DOCKER_CERT_PATH: $DOCKER_TLS_CERTDIR/client
+    BB_CACHE_LAYERS: "true"
   before_script:
     # Pulls secure files into the build
     - curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
     - export COSIGN_PRIVATE_KEY=$(cat .secure_files/cosign.key)
   script:
     - sleep 5 # Wait a bit for the docker-in-docker service to start
-    - bluebuild build --push ./recipes/$RECIPE -v
+    - bluebuild build -vv --platform linux/amd64/v2 --push ./recipes/$RECIPE
