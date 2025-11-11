@@ -24,8 +24,8 @@ modules:
         - steam
         - steam-devices
         - gamescope
-        - monado-constellation
-        - Sunshine
+        # - monado-constellation
+        # - Sunshine
     remove:
       packages:
         - firefox
