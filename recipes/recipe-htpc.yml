@@ -1,8 +1,6 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# image will be published to ghcr.io/<user>/<name>
 name: fedora-silverblue-htpc
-# description will be included in the image's metadata
 description: A personal variant of Fedora Silverblue built for my HTPC
 
 # the base image to build on top of (FROM) and the version tag to use
@@ -31,13 +29,20 @@ modules:
 
   - type: dnf
     repos:
+      files:
+        - https://negativo17.org/repos/fedora-steam.repo
+      copr:
+        - atim/heroic-games-launcher
+        - joviatrix/monado-git
       nonfree: rpmfusion
     install:
       packages:
+        - heroic-games-launcher-bin
         - steam
         - steam-devices
-        - https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.18.1/Heroic-2.18.1-linux-x86_64.rpm
         - gamescope
+        - monado
+        - monado-constellation
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
@@ -47,14 +52,14 @@ modules:
 
   - type: default-flatpaks
     configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
+      - notify: false
         scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
+      - notify: false
+        scope: user
+        install:
           - org.mozilla.firefox
           - tv.kodi.Kodi
           - rocks.shy.VacuumTube
-      - scope: user # Also add Flathub user repo, but no user packages
 
   - type: gnome-extensions
     install:
