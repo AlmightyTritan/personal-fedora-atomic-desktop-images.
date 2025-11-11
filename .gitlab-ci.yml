@@ -42,7 +42,6 @@ build-base-image:
         - base/fedora-silverblue-nvidia-open.yml
 
 build-image:
-  build-base-image:
   <<: *build-image
   parallel:
     matrix:
