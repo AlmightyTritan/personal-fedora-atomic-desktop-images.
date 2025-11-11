@@ -35,6 +35,7 @@ stages:
     - df -h
     - sleep 5 # Wait a bit for the docker-in-docker service to start
     - bluebuild build -vv --platform linux/amd64/v2 --push ./recipes/$RECIPE
+    - df -h
 
 build-base-image:
   <<: *build-image
