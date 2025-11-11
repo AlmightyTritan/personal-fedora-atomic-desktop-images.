@@ -32,6 +32,7 @@ stages:
     - curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
     - export COSIGN_PRIVATE_KEY=$(cat .secure_files/cosign.key)
   script:
+    - df -h
     - sleep 5 # Wait a bit for the docker-in-docker service to start
     - bluebuild build -vv --platform linux/amd64/v2 --push ./recipes/$RECIPE
 
