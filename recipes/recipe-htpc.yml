@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 name: fedora-silverblue-htpc
 description: A personal variant of Fedora Silverblue built for my HTPC
-base-image: registry.gitlab.com/almightytritan/personal-fedora-atomic-desktop-images/fedora-silverblue-nvidia-open
+base-image: quay.io/fedora/fedora-silverblue
 image-version: 43 
 modules:
   - type: files
