@@ -31,6 +31,8 @@ build-image:
     DOCKER_TLS_VERIFY: 1
     DOCKER_CERT_PATH: $DOCKER_TLS_CERTDIR/client
     BB_CACHE_LAYERS: "true"
+    RUST_LOG_STYLE: always
+    CLICOLOR_FORCE: 1
   before_script:
     # Pulls secure files into the build
     - curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
