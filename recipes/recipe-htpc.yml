@@ -15,17 +15,17 @@ modules:
         - https://negativo17.org/repos/fedora-steam.repo
       copr:
         - atim/heroic-games-launcher
-        - joviatrix/monado-git
-        - lizardbyte/beta
+        # - joviatrix/monado-git
+        # - lizardbyte/beta
       nonfree: rpmfusion
     install:
       packages:
         - heroic-games-launcher-bin
         - steam
         - steam-devices
-        - gamescope
-        - monado-constellation
-        - Sunshine
+        # - gamescope
+        # - monado-constellation
+        # - Sunshine
     remove:
       packages:
         - firefox
