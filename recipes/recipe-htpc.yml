@@ -14,39 +14,36 @@ modules:
       files:
         - https://negativo17.org/repos/fedora-steam.repo
       copr:
-        - atim/heroic-games-launcher
+        - name: atim/heroic-games-launcher
+          chroot: fedora-43-x86_64
         # - joviatrix/monado-git
         # - lizardbyte/beta
       nonfree: rpmfusion
     install:
       packages:
         - heroic-games-launcher-bin
-        - steam
-        - steam-devices
+        # - steam
+        # - steam-devices
         # - gamescope
         # - monado-constellation
         # - Sunshine
-    remove:
-      packages:
-        - firefox
-        - firefox-langpacks
 
-  - type: default-flatpaks
-    configurations:
-      - notify: false
-        scope: system
-      - notify: false
-        scope: user
-        install:
-          - org.mozilla.firefox
-          - tv.kodi.Kodi
-          - rocks.shy.VacuumTube
+  # - type: default-flatpaks
+  #   configurations:
+  #     - notify: false
+  #       scope: system
+  #     - notify: false
+  #       scope: user
+  #       install:
+  #         - org.mozilla.firefox
+  #         - tv.kodi.Kodi
+  #         - rocks.shy.VacuumTube
 
-  - type: gnome-extensions
-    install:
-      - ArcMenu
-      - Blur my Shell
-      - Dash to Panel
-      - Tiling Shell
+  # - type: gnome-extensions
+  #   install:
+  #     - ArcMenu
+  #     - Blur my Shell
+  #     - Dash to Panel
+  #     - Tiling Shell
       
   - type: signing

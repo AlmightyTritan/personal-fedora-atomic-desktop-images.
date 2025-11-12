@@ -37,6 +37,36 @@ stages:
     - bluebuild build -vv --platform linux/amd64/v2 --push ./recipes/$RECIPE
     - df -h
 
+build_containerfile:
+  stage: build
+  image:
+    name: ghcr.io/blue-build/cli
+    entrypoint: [""]
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_TLS_VERIFY: 1
+    DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+    RUST_LOG_STYLE: always
+    CLICOLOR_FORCE: 1
+  parallel:
+    matrix:
+      - RECIPE:
+        - recipe-htpc.yml
+  before_script:
+    - curl --silent "https://gitlab.com/gitlab-org/incubation-engineering/mobile-devops/download-secure-files/-/raw/main/installer" | bash
+    - export COSIGN_PRIVATE_KEY=$(cat .secure_files/cosign.key)
+  script:
+  - sleep 5
+  - bluebuild generate -o ./recipes/${RECIPE%.*}.Containerfile -vv ./recipes/$RECIPE
+  artifacts:
+    name: Containerfile
+    public: true
+    paths:
+      - ./recipes/*.Containerfile
+
 build-base-image:
   <<: *build-image
   parallel:
